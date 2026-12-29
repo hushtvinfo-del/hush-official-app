@@ -4,15 +4,17 @@ import SettingsTab from './admin/tabs/SettingsTab';
 import BroadcastTab from './admin/tabs/BroadcastTab';
 import UsersTab from './admin/tabs/UsersTab';
 import AnalyticsTab from './admin/tabs/AnalyticsTab';
+import KnowledgeTab from './admin/tabs/KnowledgeTab';
 import { getAdminData } from '@/functions/getAdminData';
 import { Button } from '@/components/ui/button';
-import { ShieldCheck, Settings, Megaphone, Users, BarChart2, LogOut, RefreshCw, Wifi } from 'lucide-react';
+import { ShieldCheck, Settings, Megaphone, Users, BarChart2, LogOut, RefreshCw, Wifi, BookOpen } from 'lucide-react';
 
 const TABS = [
     { id: 'users', label: 'Connected Users', icon: Users },
     { id: 'broadcast', label: 'Broadcast', icon: Megaphone },
     { id: 'settings', label: 'Settings', icon: Settings },
     { id: 'analytics', label: 'Analytics', icon: BarChart2 },
+    { id: 'knowledge', label: 'Knowledge Pack', icon: BookOpen },
 ];
 
 export default function Admin() {
@@ -149,6 +151,9 @@ export default function Admin() {
                         )}
                         {activeTab === 'analytics' && (
                             <AnalyticsTab watchProgress={data.watchProgress} />
+                        )}
+                        {activeTab === 'knowledge' && (
+                            <KnowledgeTab configs={data.configs} adminToken={adminToken} onRefresh={() => fetchData(adminToken)} />
                         )}
                     </>
                 ) : (
