@@ -37,7 +37,7 @@ export default function Welcome() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <a href="https://hushtv.org/shop" target="_blank" rel="noopener noreferrer">
+            <a href="https://hushtv.com/shop" target="_blank" rel="noopener noreferrer">
               <Card className="bg-slate-800/50 backdrop-blur-xl border-blue-500/30 hover:border-blue-500/60 hover:bg-slate-800/70 transition-all cursor-pointer group h-full">
                 <CardContent className="p-8 md:p-12 flex flex-col items-center justify-center text-center h-full">
                   <div className="w-20 h-20 bg-gradient-to-br from-blue-500/20 to-blue-800/20 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">

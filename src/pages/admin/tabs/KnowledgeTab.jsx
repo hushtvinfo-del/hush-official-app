@@ -12,7 +12,7 @@ export default function KnowledgeTab({ configs, adminToken, onRefresh }) {
         try { return JSON.parse(sourcesConfig?.value || '[]'); } catch { return []; }
     })();
 
-    const [sources, setSources] = useState(initialSources.length ? initialSources : ['https://hushtv.org', 'https://hushtv.org/shop']);
+    const [sources, setSources] = useState(initialSources.length ? initialSources : ['https://hushtv.com', 'https://hushtv.com/shop']);
     const [saving, setSaving] = useState(false);
     const [downloading, setDownloading] = useState(false);
     const [results, setResults] = useState(null);
@@ -84,7 +84,7 @@ export default function KnowledgeTab({ configs, adminToken, onRefresh }) {
                                 <Input
                                     value={source}
                                     onChange={(e) => updateSource(i, e.target.value)}
-                                    placeholder="https://hushtv.org/guides"
+                                    placeholder="https://hushtv.com/guides"
                                     className="bg-slate-900 border-blue-500/30 text-white flex-1"
                                 />
                                 <Button variant="ghost" size="icon" onClick={() => removeSource(i)} className="text-red-400 hover:text-red-300 hover:bg-red-500/10">
