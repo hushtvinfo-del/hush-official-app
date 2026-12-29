@@ -12,7 +12,7 @@ export default function KnowledgeTab({ configs, adminToken, onRefresh }) {
         try { return JSON.parse(sourcesConfig?.value || '[]'); } catch { return []; }
     })();
 
-    const [sources, setSources] = useState(initialSources.length ? initialSources : ['https://hushtv.com', 'https://hushtv.com/shop']);
+    const [sources, setSources] = useState(initialSources.length ? initialSources : ['https://hushtv.com', 'https://hushtv.com/Pricing', 'https://hushtv.com/Resellers']);
     const [saving, setSaving] = useState(false);
     const [downloading, setDownloading] = useState(false);
     const [results, setResults] = useState(null);

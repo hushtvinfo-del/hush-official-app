@@ -22,21 +22,41 @@ function htmlToText(html: string): string {
         .replace(/&#39;|&#x27;/gi, "'")
         .replace(/&mdash;/gi, '-')
         .replace(/&ndash;/gi, '-');
-    text = text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    text = text
+        .split('\n')
+        .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+        .filter((line) => line !== '')
+        .join('\n');
     return text;
+}
+
+// hushtv.com renders its pages in the browser and only serves the finished
+// markup to crawlers, so ask for it the way a crawler does.
+const CRAWLER_UA = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
+
+async function loadHtml(url: string, userAgent: string) {
+    const res = await fetch(url, {
+        headers: {
+            'User-Agent': userAgent,
+            'Accept': 'text/html,application/xhtml+xml'
+        },
+        signal: AbortSignal.timeout(20000)
+    });
+    if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+    return { ok: true, html: await res.text() };
 }
 
 async function fetchPageText(url: string) {
     try {
-        const res = await fetch(url, {
-            headers: {
-                'User-Agent': 'Mozilla/5.0 (compatible; HushTVKnowledgeBot/1.0)',
-                'Accept': 'text/html,application/xhtml+xml'
-            },
-            signal: AbortSignal.timeout(15000)
-        });
-        if (!res.ok) return { url, ok: false, error: `HTTP ${res.status}` };
-        const html = await res.text();
+        let loaded = await loadHtml(url, CRAWLER_UA);
+        if (loaded.ok && htmlToText(loaded.html).length < 400) {
+            const plain = await loadHtml(url, 'Mozilla/5.0');
+            if (plain.ok && htmlToText(plain.html).length > htmlToText(loaded.html).length) {
+                loaded = plain;
+            }
+        }
+        if (!loaded.ok) return { url, ok: false, error: loaded.error };
+        const html = loaded.html;
         let text = htmlToText(html);
         const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
         const title = titleMatch ? htmlToText(titleMatch[1]) : '';
